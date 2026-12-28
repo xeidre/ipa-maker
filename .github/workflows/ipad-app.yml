@@ -1,0 +1,41 @@
+name: IPA Maker voor de iPad
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  bouw:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      IOS_TOOLS: /home/runner/ios-tools
+    steps:
+      - name: Is de repo privé?
+        if: ${{ !github.event.repository.private }}
+        run: |
+          echo "::error::Zet deze repo eerst op Private. Anders kan iedereen je sleutel uit de app halen."
+          exit 1
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/cache@v4
+        with:
+          path: /home/runner/ios-tools
+          key: ios-tools-${{ hashFiles('tools/gereedschap.sh', 'tools/patch_sdk.py', 'lib/mbedtls_config.h') }}
+      - run: bash tools/gereedschap.sh
+      - name: App bouwen met je sleutel erin
+        env:
+          IPAD_TOKEN: ${{ secrets.IPAD_TOKEN }}
+          REPO: ${{ github.repository }}
+          TAK: ${{ github.event.repository.default_branch }}
+          VERSIE: ${{ github.run_number }}
+        run: |
+          [ -n "$IPAD_TOKEN" ] || { echo "::error::Het geheim IPAD_TOKEN ontbreekt."; exit 1; }
+          python3 - <<'PY'
+          import json, os
+          e = os.environ
+          json.dump({"repo": e["REPO"], "tak": e["TAK"], "token": e["IPAD_TOKEN"].strip()}, open("maker/res/verbinding.json", "w"))
+          c = json.load(open("maker/app.json")); c["versie"] = int(e["VERSIE"]); json.dump(c, open("maker/app.json", "w"))
+          PY
+          bash tools/bouw.sh maker "bouw/IPA-Maker.ipa"
+      - uses: actions/upload-artifact@v4
+        with: { name: IPA-Maker, path: bouw/IPA-Maker.ipa, retention-days: 7 }

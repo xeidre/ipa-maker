@@ -1,0 +1,68 @@
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden}
+body{font-family:"Avenir Next",Avenir,"Nunito Sans",sans-serif;font-size:17px;line-height:24px;color:#17323A;background:#EEF0EC;-webkit-user-select:none;user-select:none;-webkit-text-size-adjust:100%}
+button{font:inherit;border:0;background:none;color:inherit;-webkit-appearance:none}
+textarea,input{font:inherit;color:inherit;-webkit-appearance:none;border:1px solid #BCC7C3;border-radius:8px;background:#fff;display:block;width:100%;-webkit-user-select:text;user-select:text}
+textarea:focus,input:focus{outline:0;border-color:#C94A1F}
+#zij{position:absolute;left:0;top:0;bottom:0;width:288px;background:#17323A;color:#EEF0EC;padding-top:20px}
+#zijkop{padding:20px 20px 16px}
+h1{font-size:24px;line-height:32px;font-weight:600;margin-bottom:16px}
+#lijst{position:absolute;top:156px;bottom:48px;left:0;right:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:0 12px}
+#zijvoet{position:absolute;bottom:0;left:0;right:0;height:48px}
+#zijvoet button{height:48px;width:100%;padding:0 20px;text-align:left;font-size:15px;color:#A9BDBD}
+.rij{position:relative;display:block;width:100%;height:60px;border-radius:8px;padding:9px 12px 0 60px;text-align:left;margin-bottom:4px}
+.rij .icoon{position:absolute;left:8px;top:10px}
+.rij b{display:block;font-weight:600;font-size:16px;line-height:22px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rij i{display:block;font-style:normal;font-size:14px;line-height:19px;color:#A9BDBD}
+.rij.aan{background:#2A4A53}.rij:active{background:#24424B}.rij.bezig i{color:#FF9A6B}
+.icoon{width:40px;height:40px;border-radius:9px;background:#3B5C64 center/cover no-repeat;-webkit-background-size:cover;display:block}
+.stil{color:#A9BDBD;font-size:15px;line-height:22px;padding:8px}
+#hoofd{position:absolute;left:288px;right:0;top:0;bottom:0;padding-top:20px}
+#hoofd:before{content:"";position:absolute;top:0;left:0;right:0;height:20px;background:#17323A}
+#kop{position:absolute;top:20px;left:0;right:0;height:92px;padding:20px 32px 0;border-bottom:1px solid #D3DAD6;display:none}
+#kop .icoon{position:absolute;left:32px;top:18px;width:56px;height:56px;border-radius:13px;background-color:#C5CFCB}
+#kop h2{position:absolute;left:104px;top:20px;right:300px;font-size:22px;line-height:28px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#kop p{position:absolute;left:104px;top:48px;font-size:15px;color:#54696E}
+#kop .knoppen{position:absolute;right:32px;top:24px}
+.knop{display:inline-block;height:44px;padding:0 18px;border-radius:8px;font-weight:600;font-size:16px;line-height:44px;margin-left:8px}
+.oranje{background:#C94A1F;color:#fff}.oranje:active{background:#A83B15}
+.licht{background:#DCE2DE;color:#17323A}.licht:active{background:#C8D1CC}
+.knop[disabled]{opacity:.45}
+#nieuw{display:block;width:100%;margin:0}
+#inhoud{position:absolute;top:20px;left:0;right:0;bottom:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:28px 32px}
+.metkop #inhoud{top:112px}
+.metbalk #inhoud{bottom:92px}
+#balk{display:none;position:absolute;left:0;right:0;bottom:0;height:92px;padding:16px 32px;background:#EEF0EC;border-top:1px solid #D3DAD6}
+.metkop #kop,.metbalk #balk{display:block}
+#balk textarea{height:60px;padding:6px 128px 6px 12px;resize:none;line-height:23px}
+#balk .knop{position:absolute;right:40px;top:24px}
+.start{max-width:600px}
+.start h2,.stel h2{font-size:30px;line-height:38px;font-weight:600;margin-bottom:8px}
+.start p,.stel p{color:#54696E;margin-bottom:20px}
+.start textarea{height:200px;padding:14px 16px;resize:none;margin-bottom:16px}
+.start .knop,.stel .knop{margin-left:0}
+.start h3{font-size:15px;font-weight:600;margin:28px 0 4px;color:#54696E}
+.idee{display:block;width:100%;text-align:left;padding:11px 0;border-bottom:1px solid #D3DAD6}
+.idee:active{color:#C94A1F}
+.vraag{background:#DCE5E4;border-radius:8px;padding:12px 16px;margin-bottom:12px;white-space:pre-wrap;word-wrap:break-word;-webkit-user-select:text;user-select:text}
+.antw{margin:0 0 36px;padding:0 16px;max-width:640px}
+.antw p{white-space:pre-wrap;word-wrap:break-word;-webkit-user-select:text;user-select:text}
+.antw .regel{margin-top:10px;font-size:15px;color:#54696E}
+.antw .regel button{color:#A83B15;font-weight:600;font-size:15px;height:44px;padding:0 0 0 14px}
+.fout p{color:#9B2C12}
+.werk{margin:0 0 36px;padding:4px 16px}
+.stap{position:relative;padding-left:32px;height:34px;line-height:26px;color:#8A9A9B}
+.stap:before{content:"";position:absolute;left:4px;top:6px;width:14px;height:14px;border-radius:9px;border:2px solid #BCC7C3}
+.stap.klaar{color:#17323A}.stap.klaar:before{background:#2F7D6B;border-color:#2F7D6B}
+.stap.nu{color:#17323A;font-weight:600}.stap.nu:before{border-color:#C94A1F;background:#C94A1F;-webkit-animation:puls 1.6s infinite;animation:puls 1.6s infinite}
+@-webkit-keyframes puls{50%{opacity:.25}}@keyframes puls{50%{opacity:.25}}
+.werk .regel{font-size:15px;color:#54696E;margin-top:8px}
+.werk .regel button{color:#A83B15;font-weight:600;height:44px;padding:0 14px 0 0}
+.stel{max-width:520px}.stel label{display:block;font-weight:600;margin-bottom:6px}.stel input{height:44px;padding:0 12px;margin-bottom:18px}
+#venster{display:none;position:absolute;left:0;top:0;right:0;bottom:0;background:rgba(12,30,35,.55)}
+#venster .doos{position:absolute;left:50%;top:50%;width:440px;margin-left:-220px;-webkit-transform:translateY(-50%);transform:translateY(-50%);background:#fff;border-radius:12px;padding:26px 28px}
+#venster h2{font-size:20px;line-height:26px;margin-bottom:8px}
+#venster p{color:#40575D;margin-bottom:18px}
+#venster .knop{display:block;width:100%;margin:8px 0 0}
+.meter{height:8px;border-radius:4px;background:#DCE2DE;overflow:hidden;margin:4px 0 14px}.meter div{height:8px;width:0;background:#C94A1F}
+@media (orientation:portrait){#zij{width:232px}#hoofd{left:232px}#inhoud,#balk{padding-left:24px;padding-right:24px}#kop .icoon{left:24px}#kop h2,#kop p{left:94px}#kop h2{right:140px}#kop .knoppen{right:24px;top:12px;width:110px}#kop .knop{display:block;width:110px;padding:0;margin:0 0 6px;height:36px;line-height:36px;font-size:15px}#balk .knop{right:32px}}

@@ -1,0 +1,10 @@
+{
+  "naam": "IPA Maker",
+  "bundleId": "be.xeidre.ipamaker",
+  "versie": 1,
+  "stand": "beide",
+  "startkleur": "#EEF0EC",
+  "rechten": {
+    "com.apple.private.mobileinstall.allowedSPI": ["Install", "Browse", "Lookup"]
+  }
+}

@@ -1,0 +1,71 @@
+name: Maak een app
+run-name: ${{ inputs.taak }}
+on:
+  workflow_dispatch:
+    inputs:
+      taak: { description: "Taak-id (vult de iPad in)", required: true }
+      app: { description: "App-id (vult de iPad in)", required: true }
+      vraag: { description: "Wat wil je maken of veranderen?", required: true }
+permissions:
+  contents: write
+concurrency:
+  group: maak-${{ inputs.app }}
+jobs:
+  maak:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    env:
+      TAAK: ${{ inputs.taak }}
+      APP_ID: ${{ inputs.app }}
+      VRAAG: ${{ inputs.vraag }}
+      IOS_TOOLS: /home/runner/ios-tools
+    steps:
+      - name: Code ophalen
+        uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - name: Gereedschap uit cache
+        uses: actions/cache@v4
+        with:
+          path: /home/runner/ios-tools
+          key: ios-tools-${{ hashFiles('tools/gereedschap.sh', 'tools/patch_sdk.py', 'lib/mbedtls_config.h') }}
+      - name: Gereedschap klaarzetten
+        run: |
+          bash tools/gereedschap.sh
+          npm install -g --silent @anthropic-ai/claude-code
+          python3 tools/taak.py klaarzetten
+      - name: Claude schrijft de app
+        id: claude
+        timeout-minutes: 50
+        continue-on-error: true
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          BASH_DEFAULT_TIMEOUT_MS: "300000"
+        run: |
+          claude -p --output-format json --max-turns 200 --permission-mode acceptEdits \
+            --allowedTools "Read,Write,Edit,Glob,Grep,WebSearch,WebFetch,Bash(bash tools/bouw.sh:*),Bash(ls:*),Bash(rm apps/$APP_ID/*)" \
+            < .taak/opdracht.txt > .taak/claude.json
+      - name: IPA bouwen
+        id: bouw
+        timeout-minutes: 15
+        if: steps.claude.outcome == 'success'
+        continue-on-error: true
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+        run: |
+          env -u CLAUDE_CODE_OAUTH_TOKEN bash tools/bouw_controle.sh && exit 0
+          cp .taak/claude.json .taak/eerste.json
+          { echo "De definitieve bouw mislukte. Herstel dit in apps/$APP_ID/ en geef daarna opnieuw je volledige slotantwoord:"; tail -c 6000 .taak/bouw.log; } |
+            claude -p --continue --output-format json --max-turns 60 --permission-mode acceptEdits \
+              --allowedTools "Read,Write,Edit,Glob,Grep,Bash(bash tools/bouw.sh:*)" > .taak/claude.json
+          env -u CLAUDE_CODE_OAUTH_TOKEN bash tools/bouw_controle.sh
+      - name: Opslaan
+        if: ${{ !cancelled() }}
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          GELUKT: ${{ steps.bouw.outcome == 'success' && 'gelukt' || 'mislukt' }}
+        run: |
+          git config user.name "IPA Maker"
+          git config user.email "ipa-maker@users.noreply.github.com"
+          git remote set-url origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          mkdir -p .taak
+          python3 tools/taak.py "$GELUKT"
