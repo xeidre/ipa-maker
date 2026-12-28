@@ -1,0 +1,17 @@
+{
+ "id": "app-my7wxwg9b2",
+ "naam": "Spotispeler",
+ "versies": [
+  {
+   "n": 1,
+   "vraag": "Maak een volwaardige spotify app die werkt met ios 8.4.1 en waar ik bij kan inloggen",
+   "antwoord": "Spotispeler is klaar: je kunt zoeken, je bibliotheek en afspeellijsten beheren en de muziek met hoes, wachtrij en volume bedienen. Belangrijk: deze iPad geeft zelf geen geluid, want dat kan niet via Spotify's officiële weg op iOS 8, dus de muziek speelt op je telefoon, computer of speaker met Spotify open. Je hebt Spotify Premium en een gratis eigen Client ID nodig; scan bij de eerste start de code met je telefoon (zelfde wifi) en volg de drie stappen. Spotify laat apps zoals deze de nummers in andermans afspeellijsten niet zien (afspelen zou wel moeten lukken) en vraagt om de zes maanden opnieuw aan te melden. De app is gebouwd maar niet getest op een toestel of met een echt account, en ik koos de naam en het pictogram zelf.",
+   "grootte": 419553,
+   "datum": "2026-12-28T23:45:18Z"
+  }
+ ],
+ "fouten": [],
+ "taak": "t-my7wxwg9um",
+ "gelukt": true,
+ "bundleId": "be.xeidre.appmy7wxwg9b2"
+}

@@ -1,0 +1,10 @@
+{
+ "naam": "Spotispeler",
+ "bundleId": "be.xeidre.appmy7wxwg9b2",
+ "versie": 1,
+ "stand": "beide",
+ "startkleur": "#121212",
+ "infoPlist": {
+  "UIStatusBarStyle": "UIStatusBarStyleLightContent"
+ }
+}
